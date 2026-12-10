@@ -17,7 +17,7 @@
    <style>
       table{
          font-family: arial, sans-serif; 
-         border collapse:collapse;
+         border-collapse:collapse;
          width: 30%;
       }
 
@@ -29,14 +29,35 @@
          
       }
       
-      tr:nth-child (even){
-         background- color:#dddddd;
+      tr:nth-child(even){
+         background-color:#dddddd;
       }
    </style>
 
    <style>
-      p.ex1{
+      body{
+         font-family: Arial, sans-serif;
+         line-height: 1.6;
+      }
+
+      /* Same left margin and width for all article text */
+      pre, h4, body > h3{
          margin-left:250px;
+         margin-right:100px;
+      }
+
+      /* Make pre wrap like a normal paragraph */
+      pre{
+         white-space: normal;
+         font-family: Arial, sans-serif;
+         text-align: justify;
+      }
+
+      /* References keep their line breaks but wrap long links */
+      pre.refs{
+         white-space: pre-wrap;
+         word-break: break-word;
+         text-align: left;
       }
       
    </style>
@@ -57,13 +78,13 @@
            <th><h3> Table of Contents</h3> </th>
         </tr>
         <tr>
-           <td> <a href="#Abstract">00 Abstract</td>
+           <td> <a href="#Abstract">00 Abstract</a></td>
         </tr>
         <tr>
-           <td><a href="#Introduction">01 Introduction</td>
+           <td><a href="#Introduction">01 Introduction</a></td>
         </tr>
         <tr>
-           <td> <a href="#HowDoesLiftWork "> 02 How does lift work </td>
+           <td> <a href="#HowDoesLiftWork"> 02 How does lift work </a></td>
         </tr>
         
 <tr>
@@ -112,7 +133,7 @@
 </tr>        
 
         <tr>
-           <td><a href="#References">05 References</td>
+           <td><a href="#References">05 References</a></td>
         </tr>
      </table>
    <hr>
@@ -206,11 +227,11 @@
    </pre>
 </p>
    
-<h3 id="ModernSolutions_InText">
+<h3 id="ModernSolutions">
    Modern Solutions </h3>
       
-  <p> <h4>To overcome such limitations, engineers are to rethink conventional rotorcraft design rather than simply increasing
-   engine power. Many modern solutions include Compound helicopter, Coaxial rotor and Titrator. </h4> </p> 
+<h4 id="ModernSolutions_InText">To overcome such limitations, engineers are to rethink conventional rotorcraft design rather than simply increasing
+   engine power. Many modern solutions include Compound helicopter, Coaxial rotor and Titrator. </h4>
 
 
    
@@ -250,7 +271,7 @@
 </head>
   <body>
      
-     <table>
+     <table style="width:90%; margin-left:250px;">
         <tr>
            <th> Design </th>
            <th> Example </th>
@@ -291,7 +312,7 @@
      <h3 id="References">References</h3>
      <p>
 
-        <pre>
+        <pre class="refs">
 [1] Advancing + retreating blades on helicopters. (2024). [Video] Directed by ultralight helicopter. YouTube. Available at: https://www.youtube.com/watch?v=LTfC5loEPgM [Accessed 14th November 2026].
 [2] SKYbrary Aviation Safety. (June 9, 2026). Retreating Blade Stall. Available at:  https://skybrary.aero/articles/retreating-blade-stall. Date accessed 14th November 2026. 
 
@@ -349,7 +370,7 @@
         alert("Last modified time has been successfully verified from GitHub API.");
     }
     // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
+    window.addEventListener("load", getLastUpdatedTime);
 </script>
 
 
@@ -397,3 +418,5 @@
   // Display total count when the page loads
   window.addEventListener("load", displayTotalWordCount);
 </script>
+  </body>
+</html>
